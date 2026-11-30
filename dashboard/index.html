@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="radar.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="eyebrow">Token launch radar &middot; snapshot 14 Nov 2026 &middot; 758 protocols tracked</p>
+  <h1>Which pre-token protocol is worth farming next?</h1>
+  <p class="lede">Every protocol below records no token in the snapshot. The radar ranks them by an
+  implied launch value built from their own figures &mdash; TVL, seven-day growth, how long they
+  have run with no token, and how many chains they live on &mdash; and gives each one a concrete
+  farm plan with costs and times. An implied value is this radar&rsquo;s own claim: it is not a
+  prediction that a token will launch, or when.</p>
+</header>
+
+<section class="stats" id="stats" aria-label="Snapshot summary"></section>
+
+<section class="model" aria-label="How the value is worked out">
+  <h2>How the implied value is worked out</h2>
+  <p class="formula">implied value = TVL &times; 0.30 &times; growth &times; maturity &times; chains</p>
+  <p>Growth clamps the 7-day TVL change to &minus;50% &hellip; +150% and weighs it at 0.60.
+  Maturity rises from 0.55 toward 1.00 over four years listed with no token (0.75 when the
+  listing date is unknown). Each extra chain adds 2%, up to 10%. No protocol name is ever
+  special-cased: one function scores every row, and the detail panel recomputes it from the
+  same figures. Protocols whose token already trades are kept apart on the Live tab, shown at
+  their market&rsquo;s own capitalisation, never at a modelled value.</p>
+</section>
+
+<section class="controls" aria-label="Board controls">
+  <div class="tabs" role="tablist" aria-label="Board or live market">
+    <button type="button" id="tab-board" role="tab" aria-selected="true">Pre-token board</button>
+    <button type="button" id="tab-live" role="tab" aria-selected="false">Live tokens</button>
+  </div>
+  <label class="ctl">Search <input id="q" type="search" placeholder="Name or slug&hellip;" autocomplete="off"></label>
+  <label class="ctl">Category <select id="category"></select></label>
+  <label class="ctl">Chain <select id="chain"></select></label>
+  <label class="ctl check"><input id="watchlist" type="checkbox"> Watchlist only</label>
+  <label class="ctl">Sort by
+    <select id="sort">
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day change</option>
+      <option value="age">Age listed</option>
+      <option value="name">Name A&ndash;Z</option>
+    </select>
+  </label>
+</section>
+
+<p class="count" id="count" aria-live="polite"></p>
+
+<div class="layout">
+  <main>
+    <table id="board">
+      <thead><tr>
+        <th data-sort="implied">Rank</th>
+        <th data-sort="name">Protocol</th>
+        <th>Category</th>
+        <th>Chains</th>
+        <th data-sort="tvl">TVL</th>
+        <th data-sort="change">7d</th>
+        <th data-sort="age">Age</th>
+        <th data-sort="implied">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Select any row to open its detail view and farm plan. Column headings marked with
+    an arrow sort the board; the rank column always shows the model&rsquo;s own order.</p>
+  </main>
+  <aside id="detail" aria-label="Protocol detail" aria-live="polite"></aside>
+</div>
+
+<footer>
+  <p>Source: DefiLlama protocol snapshot, 14 Nov 2026. &ldquo;Pre-token&rdquo; means the snapshot
+  records no token for the protocol &mdash; it is not proof that none exists. Farm steps are
+  guidance, not financial advice: check the protocol&rsquo;s own pages before moving funds, and
+  never pay anyone to claim for you.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="radar.js"></script>
+</body>
+</html>
